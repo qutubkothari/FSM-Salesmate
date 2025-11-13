@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>FSM - New Visit</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="manifest" href="/manifest.json">
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/service-worker.js').then(function(registration) {
+            console.log('ServiceWorker registration successful:', registration);
+          }, function(err) {
+            console.log('ServiceWorker registration failed:', err);
+          });
+        });
+      }
+    </script>
     <style>
         * {
             margin: 0;
@@ -366,117 +378,109 @@
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>📍 FSM Mobile<span class="ai-badge">✨ AI Powered</span></h1>
-    </div>
 
-    <div class="container" id="loginForm">
-        <div class="section">
-            <label class="label">Phone Number <span class="required">*</span></label>
-            <input type="text" id="phoneInput" placeholder="Enter your phone number" inputmode="tel">
-            
-            <label class="label">Name (first time only)</label>
-            <input type="text" id="nameInput" placeholder="Enter your name">
-            
-            <button class="submit-btn" onclick="login()">Login</button>
-        </div>
-    </div>
+    <!-- Material Design 3 Header -->
+    <header class="md3-app-bar">
+        <h1 class="md3-title">FSM Mobile <span class="ai-badge">✨ AI Powered</span></h1>
+        <button class="md3-icon-btn" onclick="logout()" title="Logout">
+            <span class="material-icons">logout</span>
+        </button>
+    </header>
 
-    <div class="hidden" id="appContainer">
-        <div class="user-header">
-            <div class="user-info">
-                <div class="user-name" id="userName"></div>
-                <div class="user-stats">Today: <span id="todayVisits">0</span> visits</div>
+    <!-- Login Card -->
+    <main class="md3-main">
+        <section class="md3-card" id="loginForm">
+            <h2 class="md3-card-title">Login</h2>
+            <div class="md3-card-content">
+                <label class="md3-label">Phone Number <span class="required">*</span></label>
+                <input class="md3-input" type="text" id="phoneInput" placeholder="Enter your phone number" inputmode="tel">
+                <label class="md3-label">Name (first time only)</label>
+                <input class="md3-input" type="text" id="nameInput" placeholder="Enter your name">
+                <button class="md3-btn md3-btn-primary" onclick="login()">Login</button>
             </div>
-            <button class="logout-btn" onclick="logout()">Logout</button>
-        </div>
+        </section>
 
-        <div class="view-tabs">
-            <button class="tab-btn active" onclick="showNewVisit()">New Visit</button>
-            <button class="tab-btn" onclick="showHistory()">History</button>
-        </div>
-
-        <div class="container" id="visitForm">
-            <div id="draftIndicator" class="draft-indicator hidden">
-                💾 Draft saved automatically
+        <!-- App Container -->
+        <section class="md3-card hidden" id="appContainer">
+            <div class="md3-user-header">
+                <div class="md3-user-info">
+                    <span class="md3-user-name" id="userName"></span>
+                    <span class="md3-user-stats">Today: <span id="todayVisits">0</span> visits</span>
+                </div>
             </div>
 
-            <div class="visit-timer" id="visitTimer">⏱️ Visit started at <span id="startTimeDisplay"></span></div>
-            
-            <div class="location-status" id="locationStatus">📍 Getting your location...</div>
+            <!-- Material Tabs replaced by Bottom Navigation -->
+            <nav class="md3-bottom-nav">
+                <button class="md3-bottom-nav-btn active" onclick="showNewVisit()">
+                    <span class="material-icons">add_circle</span>
+                    <span>New Visit</span>
+                </button>
+                <button class="md3-bottom-nav-btn" onclick="showHistory()">
+                    <span class="material-icons">history</span>
+                    <span>History</span>
+                </button>
+            </nav>
 
-        <div class="section">
-            <label class="label">Customer Name <span class="required">*</span></label>
-            <input type="text" id="customerName" placeholder="Enter customer name" list="customerList">
-            <datalist id="customerList"></datalist>
-
-            <label class="label">Contact Person</label>
-            <input type="text" id="contactPerson" placeholder="Enter contact person">
-        </div>
-
-        <div class="section">
-            <label class="label">Meeting Type <span class="required">*</span></label>
-            <div class="checkbox-group" id="meetingTypes">
-                <div class="checkbox-item" data-value="Introduction">Introduction</div>
-                <div class="checkbox-item" data-value="Enquiry">Enquiry</div>
-                <div class="checkbox-item" data-value="Order">Order</div>
-                <div class="checkbox-item" data-value="Payment">Payment</div>
-                <div class="checkbox-item" data-value="Follow-up">Follow-up</div>
+            <!-- Visit Form Card -->
+            <div class="md3-card" id="visitForm">
+                <div id="draftIndicator" class="draft-indicator hidden">💾 Draft saved automatically</div>
+                <div class="visit-timer" id="visitTimer">⏱️ Visit started at <span id="startTimeDisplay"></span></div>
+                <div class="location-status" id="locationStatus">📍 Getting your location...</div>
+                <div class="md3-card-content">
+                    <label class="md3-label">Customer Name <span class="required">*</span></label>
+                    <input class="md3-input" type="text" id="customerName" placeholder="Enter customer name" list="customerList">
+                    <datalist id="customerList"></datalist>
+                    <label class="md3-label">Contact Person</label>
+                    <input class="md3-input" type="text" id="contactPerson" placeholder="Enter contact person">
+                    <label class="md3-label">Meeting Type <span class="required">*</span></label>
+                    <div class="checkbox-group" id="meetingTypes">
+                        <div class="checkbox-item" data-value="Introduction">Introduction</div>
+                        <div class="checkbox-item" data-value="Enquiry">Enquiry</div>
+                        <div class="checkbox-item" data-value="Order">Order</div>
+                        <div class="checkbox-item" data-value="Payment">Payment</div>
+                        <div class="checkbox-item" data-value="Follow-up">Follow-up</div>
+                    </div>
+                    <label class="md3-label">Products Discussed <span class="required">*</span></label>
+                    <div class="checkbox-group" id="products"></div>
+                    <label class="md3-label">Next Action</label>
+                    <div class="checkbox-group" id="nextActions">
+                        <div class="checkbox-item" data-value="Meeting">Meeting</div>
+                        <div class="checkbox-item" data-value="Send Sample">Send Sample</div>
+                        <div class="checkbox-item" data-value="Visit Again with Management">Visit Again with Management</div>
+                        <div class="checkbox-item" data-value="Invite to Factory">Invite to Factory</div>
+                    </div>
+                    <label class="md3-label">Next Action Date</label>
+                    <input class="md3-input" type="date" id="nextActionDate">
+                    <label class="md3-label">Potential <span class="required">*</span></label>
+                    <div class="radio-group" id="potential">
+                        <div class="radio-item high" data-value="High">High</div>
+                        <div class="radio-item medium selected" data-value="Medium">Medium</div>
+                        <div class="radio-item low" data-value="Low">Low</div>
+                    </div>
+                    <label class="md3-label">Competitor Name</label>
+                    <input class="md3-input" type="text" id="competitorName" placeholder="Currently with competitor">
+                    <div class="radio-group hidden" id="switchableGroup">
+                        <div class="radio-item" data-value="yes">Can be switched</div>
+                        <div class="radio-item" data-value="no">Cannot be switched</div>
+                    </div>
+                    <label class="md3-label">Remarks</label>
+                    <textarea class="md3-input" id="remarks" placeholder="Additional notes..."></textarea>
+                    <button class="md3-btn md3-btn-primary" id="submitBtn" onclick="submitVisit()">Submit Visit</button>
+                </div>
             </div>
-        </div>
 
-        <div class="section">
-            <label class="label">Products Discussed <span class="required">*</span></label>
-            <div class="checkbox-group" id="products"></div>
-        </div>
-
-        <div class="section">
-            <label class="label">Next Action</label>
-            <div class="checkbox-group" id="nextActions">
-                <div class="checkbox-item" data-value="Meeting">Meeting</div>
-                <div class="checkbox-item" data-value="Send Sample">Send Sample</div>
-                <div class="checkbox-item" data-value="Visit Again with Management">Visit Again with Management</div>
-                <div class="checkbox-item" data-value="Invite to Factory">Invite to Factory</div>
+            <!-- History Card -->
+            <div class="md3-card hidden" id="historyView">
+                <h3 class="md3-card-title">Your Recent Visits</h3>
+                <div class="md3-card-content" id="historyList"></div>
             </div>
-            
-            <label class="label">Next Action Date</label>
-            <input type="date" id="nextActionDate">
-        </div>
 
-        <div class="section">
-            <label class="label">Potential <span class="required">*</span></label>
-            <div class="radio-group" id="potential">
-                <div class="radio-item high" data-value="High">High</div>
-                <div class="radio-item medium selected" data-value="Medium">Medium</div>
-                <div class="radio-item low" data-value="Low">Low</div>
-            </div>
-        </div>
-
-        <div class="section">
-            <label class="label">Competitor Name</label>
-            <input type="text" id="competitorName" placeholder="Currently with competitor">
-            
-            <div class="radio-group hidden" id="switchableGroup">
-                <div class="radio-item" data-value="yes">Can be switched</div>
-                <div class="radio-item" data-value="no">Cannot be switched</div>
-            </div>
-        </div>
-
-        <div class="section">
-            <label class="label">Remarks</label>
-            <textarea id="remarks" placeholder="Additional notes..."></textarea>
-        </div>
-
-        <button class="submit-btn" id="submitBtn" onclick="submitVisit()">Submit Visit</button>
-    </div>
-
-    <div class="container hidden" id="historyView">
-        <div class="section">
-            <h3 style="margin-bottom: 15px;">Your Recent Visits</h3>
-            <div id="historyList"></div>
-        </div>
-    </div>
-    </div>
+            <!-- Floating Action Button -->
+            <button class="md3-fab" onclick="showNewVisit()" title="New Visit">
+                <span class="material-icons">add</span>
+            </button>
+        </section>
+    </main>
 
     <script>
         const SUPABASE_URL = 'https://ktvrffbccgxtaststlhw.supabase.co';
@@ -914,10 +918,16 @@
             document.getElementById('competitorName').value = '';
             document.getElementById('remarks').value = '';
             document.getElementById('nextActionDate').value = '';
+            
+            // Clear all selections and highlights
             document.querySelectorAll('.checkbox-item, .radio-item').forEach(item => {
                 item.classList.remove('selected');
+                // Reset any AI highlighting
+                item.style.background = '';
+                item.style.borderColor = '';
             });
-            document.querySelector('#potential .radio-item[data-value="Medium"]').classList.add('selected');
+            
+            document.querySelector('#potential .radio-item[data-value="Medium"]')?.classList.add('selected');
             document.getElementById('switchableGroup').classList.add('hidden');
             clearDraft();
         }
@@ -1023,7 +1033,10 @@
                     updateTodayVisits();
                     startTime = new Date().toISOString();
                     const timeDisplay = new Date(startTime).toLocaleTimeString();
-                    document.getElementById('startTimeDisplay').textContent = timeDisplay;
+                    const startTimeEl = document.getElementById('startTimeDisplay');
+                    if (startTimeEl) {
+                        startTimeEl.textContent = timeDisplay;
+                    }
                     showToast('Ready for next visit! 🚀');
                 }, 2000);
             }
