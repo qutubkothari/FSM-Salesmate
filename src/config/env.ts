@@ -2,7 +2,7 @@
 // For React Native, these will be set at runtime
 export const ENV = {
   SUPABASE_URL: 'https://ktvrffbccgxtaststlhw.supabase.co',
-  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt0dnJmZmJjY2d4dGFzdHN0bGh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzE0OTEyMzgsImV4cCI6MjA0NzA2NzIzOH0.sNhpQ5W6i_KuIPcT6bjjnw_BcJwPljV',
+  SUPABASE_ANON_KEY: 'sb_publishable_sNhpQ5W6i_KuIPcT6bjjnw_BcJwPljV',
   OPENAI_API_KEY: '',
   APP_ENV: 'development' as const,
   API_TIMEOUT: 30000,
