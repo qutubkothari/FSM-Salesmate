@@ -961,6 +961,7 @@
         }
 
         async function submitVisit() {
+
             const customerName = document.getElementById('customerName').value.trim();
             const contactPerson = document.getElementById('contactPerson').value.trim();
             const meetingTypes = Array.from(document.querySelectorAll('#meetingTypes .checkbox-item.selected')).map(i => i.dataset.value);
@@ -981,7 +982,23 @@
                 alert('Please select at least one meeting type');
                 return;
             }
-            if (products.length === 0) {
+
+            // Check if customer is returning (has previous visits)
+            let isReturning = false;
+            try {
+                const { data: prevVisits } = await supabase
+                    .from('visits')
+                    .select('id')
+                    .eq('customer_name', customerName)
+                    .limit(1);
+                if (prevVisits && prevVisits.length > 0) {
+                    isReturning = true;
+                }
+            } catch (e) {
+                // fallback: treat as new if error
+            }
+
+            if (!isReturning && products.length === 0) {
                 alert('Please select at least one product');
                 return;
             }
