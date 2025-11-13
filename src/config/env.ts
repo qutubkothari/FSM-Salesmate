@@ -3,7 +3,7 @@
 export const ENV = {
   SUPABASE_URL: 'https://ktvrffbccgxtaststlhw.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_sNhpQ5W6i_KuIPcT6bjjnw_BcJwPljV',
-  OPENAI_API_KEY: '',
+  OPENAI_API_KEY: '[REDACTED_OPENAI_KEY]',
   APP_ENV: 'development' as const,
   API_TIMEOUT: 30000,
 };
